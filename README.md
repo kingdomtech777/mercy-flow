@@ -8,8 +8,12 @@ Included pages
 - `about.html` — What We Believe
 - `what-we-do.html` — What We Do
 - `gospel.html` — The Gospel
-- `contact.html` — Contact (loads Google Forms via tabs)
+- `contact.html` — Contact (native HTML form, no third-party embed)
+- `privacy.html` — Privacy notice
+- `404.html` — Branded "page not found" page
 - `css/styles.css` — Global styles
+- `js/contact-form.js` — Form behaviour (progressive enhancement)
+- `api/contact.php` — Form receiver, for hosting on 20i (see `docs/forms.md`)
 
 Quick publish (recommended)
 
@@ -42,6 +46,24 @@ git add CNAME && git commit -m "Add CNAME" && git push
 - For `www`, add a CNAME to `kingdomtech777.github.io` (or `YOUR_GITHUB_USERNAME.github.io`).
 
 - After DNS propagates, GitHub Pages will provision TLS — enable "Enforce HTTPS" in the Pages settings when available.
+
+The contact form
+
+The site is static on GitHub Pages, which cannot process a form by itself. The
+form is therefore a plain HTML form that posts to a small PHP receiver. Two ways
+to run it, in order of preference:
+
+1. **20i hosting (recommended).** Upload `api/contact.php` to
+   `forms.mercy-flow.com/api/contact.php` and set the address in
+   `js/contact-form.js` (`CONFIG.endpoint`). Submissions are stored on disk and
+   emailed through your existing Stackmail mailbox. Full steps: `docs/forms.md`.
+2. **Nothing configured yet.** If `CONFIG.endpoint` is left empty the form falls
+   back to opening the visitor's email app with the message already written, so
+   it is never a dead end.
+
+Do not put a Google Forms embed back: when a form is deleted or moved, the embed
+shows Google's "the file you have requested does not exist" page and the site
+silently loses its only contact channel.
 
 Robots & sitemap
 

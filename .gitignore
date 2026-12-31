@@ -1,0 +1,11 @@
+# Form submissions and rate-limit state — never commit these
+data/
+*.jsonl
+
+# Local QA evidence (screenshots, scratch output)
+qa/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
