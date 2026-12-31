@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://mercy-flow.com/contact.html" />
   <meta property="og:image" content="https://mercy-flow.com/images/mercy-flow-fav.png" />
   <meta name="twitter:card" content="summary" />
-  <link rel="stylesheet" href="css/styles.css?v=20261231d">
+  <link rel="stylesheet" href="css/styles.css?v=20261231e">
   <link rel="icon" type="image/png" href="images/mercy-flow-fav.png">
   <link rel="apple-touch-icon" href="images/mercy-flow-fav.png">
 </head>
@@ -46,7 +46,7 @@
       <p class="about-intro">We’d love to hear from you. Whether you have a question about the ministry, want someone to pray with you, or simply feel led to reach out — this is the place. Choose what your message is about, and someone from our team will reply as soon as we can.</p>
       <p class="about-intro">We’re here to serve, encourage, and connect — because the body of Christ is stronger together.</p>
 
-      <form id="mf-form" class="mf-form" method="post" action="/api/contact.php" novalidate>
+      <form id="mf-form" class="mf-form" method="post" action="https://api.web3forms.com/submit" novalidate>
         <fieldset class="mf-reasons">
           <legend>What is this about?</legend>
           <label class="mf-chip"><input type="radio" name="reason" value="general" checked><span>Question</span></label>
@@ -125,7 +125,7 @@
         <!-- Paste the Web3Forms access key here. It is not a secret: it is a public
              alias for the receiving address, safe in page source. Leave it as
              REPLACE_WITH_ACCESS_KEY and the form uses the email fallback instead. -->
-        <input type="hidden" name="access_key" value="REPLACE_WITH_ACCESS_KEY">
+        <input type="hidden" name="access_key" value="755d9687-59ca-4991-a1e2-1b38ecd25cc3">
         <input type="hidden" name="subject" value="Mercy Flow website message">
         <input type="hidden" name="from_name" value="Mercy Flow website">
 
@@ -137,6 +137,7 @@
         </div>
         <input type="hidden" name="elapsed" value="0">
         <input type="hidden" name="source" value="">
+        <input type="hidden" name="redirect" value="https://mercy-flow.com/contact.html?sent=1">
 
         <button class="btn primary" type="submit" data-label="Send your message">Send your message</button>
         <p class="mf-status" role="status" aria-live="polite" hidden></p>
@@ -171,7 +172,7 @@
     </div>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  <script src="js/contact-form.js?v=20261231d"></script>
+  <script src="js/contact-form.js?v=20261231e"></script>
   <script>
     (function(){
       var btn = document.querySelector('.mobile-nav-toggle');

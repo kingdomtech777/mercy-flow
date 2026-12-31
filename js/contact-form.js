@@ -269,4 +269,21 @@
   var match = form.querySelector('input[name="reason"][value="' + wanted.replace(/[^a-z]/g, '') + '"]');
   if (match) match.checked = true;
   applyReason();
+
+  /* ---------- returning from a no-JavaScript submission ---------- */
+  if (new URLSearchParams(location.search).get('sent') === '1') {
+    var done = document.createElement('div');
+    done.className = 'mf-success';
+    var doneHeading = document.createElement('h3');
+    doneHeading.textContent = 'Thank you — your message has been sent.';
+    var doneCopy = document.createElement('p');
+    doneCopy.textContent = 'Someone from the team will reply as soon as we can.';
+    done.appendChild(doneHeading);
+    done.appendChild(doneCopy);
+    var holder = form.parentNode;
+    holder.replaceChild(done, form);
+    done.setAttribute('tabindex', '-1');
+    done.focus();
+    try { history.replaceState({}, '', location.pathname); } catch (e) { /* not important */ }
+  }
 })();
