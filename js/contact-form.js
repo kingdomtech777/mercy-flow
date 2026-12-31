@@ -170,14 +170,14 @@
   }
 
   /* ---------- fallback: hand the message to the visitor's email app ---------- */
-  function mailtoFallback(payload) {
+  function mailtoFallback(payload, intro) {
     var lines = ['Name: ' + payload.name, 'Email: ' + payload.email, '', payload.body || ''];
     var subject = 'Mercy Flow website: ' + payload.reason;
     var href = 'mailto:' + CONFIG.email +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(lines.join('\n'));
 
-    setStatus('info', 'We have prepared your message in your email app — press send there to deliver it. If nothing opened, use the button below, or write to ');
+    setStatus('info', intro || 'We have prepared your message in your email app — press send there to deliver it. If nothing opened, use the button below, or write to ');
 
     var address = document.createElement('strong');
     address.textContent = CONFIG.email;
@@ -224,6 +224,16 @@
     if (form.elements.subject) {
       form.elements.subject.value = 'Mercy Flow: ' + SUBJECTS[reason];
     }
+
+    // If the network or the form service refuses, the same message is handed to
+    // the visitor's email app rather than being lost. This is the guarantee that
+    // the old Google embed never gave: a failure still reaches a human.
+    var payload = {
+      name: form.elements.name.value.trim(),
+      email: form.elements.email.value.trim(),
+      body: body,
+      reason: reason
+    };
     busy(true);
     setStatus('', '');
 
@@ -257,10 +267,11 @@
           if (field) setError(field, result.data.errors[fieldName]);
         });
       }
-      setStatus('error', (result.data && result.data.message) || 'We could not send that. Please try again, or email us at ' + CONFIG.email + '.');
+      // A refusal still reaches a human: prepare the message for their mail app.
+      mailtoFallback(payload, 'Our form service could not take your message just now, so we have written it into your email app instead — press send there, or write to ');
     }).catch(function () {
       busy(false);
-      setStatus('error', 'We could not reach our server. Please try again, or email us at ' + CONFIG.email + '.');
+      mailtoFallback(payload, 'We could not reach our form service, so we have written your message into your email app instead — press send there, or write to ');
     });
   });
 
