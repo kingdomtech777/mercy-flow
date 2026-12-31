@@ -47,6 +47,28 @@ git add CNAME && git commit -m "Add CNAME" && git push
 
 - After DNS propagates, GitHub Pages will provision TLS — enable "Enforce HTTPS" in the Pages settings when available.
 
+Caching — read this before changing the CSS or JavaScript
+
+Cloudflare caches `.css` and `.js` for four hours (`max-age=14400`). GitHub Pages
+will serve the new HTML immediately, so an un-versioned stylesheet change reaches
+visitors as *new markup with old CSS* — the form renders unstyled and the old
+script runs. Every page therefore loads these two files with a version token:
+
+```html
+<link rel="stylesheet" href="css/styles.css?v=20261231c">
+<script src="js/contact-form.js?v=20261231c"></script>
+```
+
+**Bump that token whenever `css/styles.css` or `js/contact-form.js` changes**, and
+bump it in all seven pages at once. If a visitor reports an odd-looking page right
+after a deploy, purge the Cloudflare cache for those two paths.
+
+Related Cloudflare setting: **Scrape Shield → Email Address Obfuscation** rewrites
+`hello@mercy-flow.com` in the HTML into a `/cdn-cgi/l/email-protection` link that
+needs JavaScript to decode. If you want the address readable by everyone
+(including people with JavaScript off), turn that feature off — the address is
+published deliberately.
+
 The contact form
 
 The site is static on GitHub Pages, which cannot process a form by itself. The
