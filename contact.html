@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://mercy-flow.com/contact.html" />
   <meta property="og:image" content="https://mercy-flow.com/images/mercy-flow-fav.png" />
   <meta name="twitter:card" content="summary" />
-  <link rel="stylesheet" href="css/styles.css?v=20261231c">
+  <link rel="stylesheet" href="css/styles.css?v=20261231d">
   <link rel="icon" type="image/png" href="images/mercy-flow-fav.png">
   <link rel="apple-touch-icon" href="images/mercy-flow-fav.png">
 </head>
@@ -122,10 +122,18 @@
         </p>
         <p class="mf-error" id="mf-consent-error" hidden></p>
 
+        <!-- Paste the Web3Forms access key here. It is not a secret: it is a public
+             alias for the receiving address, safe in page source. Leave it as
+             REPLACE_WITH_ACCESS_KEY and the form uses the email fallback instead. -->
+        <input type="hidden" name="access_key" value="REPLACE_WITH_ACCESS_KEY">
+        <input type="hidden" name="subject" value="Mercy Flow website message">
+        <input type="hidden" name="from_name" value="Mercy Flow website">
+
         <!-- spam traps: hidden from people, filled by bots -->
         <div class="mf-hp" aria-hidden="true">
           <label for="mf-website">Leave this field empty</label>
           <input id="mf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
         </div>
         <input type="hidden" name="elapsed" value="0">
         <input type="hidden" name="source" value="">
@@ -163,7 +171,7 @@
     </div>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  <script src="js/contact-form.js?v=20261231c"></script>
+  <script src="js/contact-form.js?v=20261231d"></script>
   <script>
     (function(){
       var btn = document.querySelector('.mobile-nav-toggle');

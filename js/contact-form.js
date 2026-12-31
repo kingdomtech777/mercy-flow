@@ -7,14 +7,23 @@
   'use strict';
 
   var CONFIG = {
-    // Where the form posts. Leave empty until the handler is live; the form
-    // then falls back to opening the visitor's email app with the message
-    // filled in, so it is never a dead end.
-    endpoint: '',
+    // Where the form posts. Defaults to Web3Forms, which needs no server, no
+    // DNS change and no hosting — just the access key below (or in the
+    // access_key field in contact.html). Point this elsewhere to use
+    // api/contact.php on 20i or a VPS instead.
+    endpoint: 'https://api.web3forms.com/submit',
     // Shown in the fallback and on any error. Confirmed ministry inbox.
     email: 'hello@mercy-flow.com',
     minSeconds: 3
   };
+
+  // The form only posts once a real access key is present. Until then it uses
+  // the email fallback, so the site is never left with a dead form.
+  var keyField = document.querySelector('input[name="access_key"]');
+  if (keyField) {
+    var key = (keyField.value || '').trim();
+    CONFIG.accessKey = (key && key.indexOf('REPLACE') === -1) ? key : '';
+  }
 
   // Allows a test or staging page to point at a different handler without
   // editing this file: window.MF_FORM_ENDPOINT = 'https://…/contact.php'
@@ -32,6 +41,15 @@
   var elapsedField = form.querySelector('input[name="elapsed"]');
   var sourceField = form.querySelector('input[name="source"]');
   if (sourceField) sourceField.value = location.href;
+
+  var SUBJECTS = {
+    general: 'website enquiry',
+    prayer: 'prayer request',
+    testimony: 'testimony',
+    bible: 'free Bible request',
+    events: 'events and partnership',
+    prayerwarriors: 'Prayer Warriors'
+  };
 
   /* ---------- which fields to show for the chosen reason ---------- */
   function currentReason() {
@@ -196,13 +214,16 @@
       : form.elements.testimony && !form.elements.testimony.disabled ? form.elements.testimony.value
       : form.elements.message ? form.elements.message.value : '');
 
-    if (!CONFIG.endpoint) {
-      event.preventDefault();
+    if (!CONFIG.endpoint || !CONFIG.accessKey) {
       mailtoFallback({ name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), body: body, reason: reason });
       return;
     }
 
-    event.preventDefault();
+    // Give the notification a subject that names the reason, so the inbox shows
+    // what kind of message arrived before it is opened.
+    if (form.elements.subject) {
+      form.elements.subject.value = 'Mercy Flow: ' + SUBJECTS[reason];
+    }
     busy(true);
     setStatus('', '');
 
@@ -216,7 +237,7 @@
       });
     }).then(function (result) {
       busy(false);
-      if (result.ok) {
+      if (result.ok && (!result.data || result.data.success !== false)) {
         var success = document.createElement('div');
         success.className = 'mf-success';
         var heading = document.createElement('h3');

@@ -71,17 +71,18 @@ published deliberately.
 
 The contact form
 
-The site is static on GitHub Pages, which cannot process a form by itself. The
-form is therefore a plain HTML form that posts to a small PHP receiver. Two ways
-to run it, in order of preference:
+The site is static on GitHub Pages, which cannot process a form or send email. The
+form is a plain HTML form, and it works three ways:
 
-1. **20i hosting (recommended).** Upload `api/contact.php` to
-   `forms.mercy-flow.com/api/contact.php` and set the address in
-   `js/contact-form.js` (`CONFIG.endpoint`). Submissions are stored on disk and
-   emailed through your existing Stackmail mailbox. Full steps: `docs/forms.md`.
-2. **Nothing configured yet.** If `CONFIG.endpoint` is left empty the form falls
-   back to opening the visitor's email app with the message already written, so
-   it is never a dead end.
+1. **Nothing configured (current state).** It opens the visitor's email app with
+   the message written, addressed to `hello@mercy-flow.com`. This is a working
+   contact route with no infrastructure at all.
+2. **Web3Forms (recommended).** Paste the access key into the hidden
+   `access_key` field in `contact.html` and the form emails you in the
+   background. No server, no DNS, no cost. Full steps: `docs/forms.md`.
+3. **`api/contact.php`**, if the submissions should live in your own account —
+   intended for the VPS rather than the 20i free tier, whose one-website limit and
+   DNS assumptions fight the current setup. See `docs/hosting-options.md`.
 
 Do not put a Google Forms embed back: when a form is deleted or moved, the embed
 shows Google's "the file you have requested does not exist" page and the site

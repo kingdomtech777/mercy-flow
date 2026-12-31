@@ -36,7 +36,7 @@ of a million of them. The form is not the bandwidth problem; the pages are.
 
 ---
 
-## Option A — stay on GitHub Pages, put only the form receiver on 20i ✅ recommended
+## Option A — stay on GitHub Pages, put only the form receiver on 20i
 
 The site keeps being served by GitHub Pages (free, no bandwidth limit that
 matters, global CDN, HTTPS, and every change stays in git). Only the *form
@@ -78,7 +78,19 @@ Full control, PHP and MySQL, no practical bandwidth limit, and you already own i
 - Sensible later, if Mercy Flow grows into something that needs a database
   (events, a mailing list, a members' area).
 
-## Option D — Cloudflare Worker + Resend (no new host at all)
+## Option D — Web3Forms (no new host, no new code) ✅ recommended
+
+A form-to-email service: the existing form gains one hidden field with an access
+key and posts to `api.web3forms.com`. Nothing is hosted anywhere new, nothing is
+maintained, and the page keeps its design and its validation.
+
+- Free plan: 250 submissions a month.
+- Retention is configurable — set it to 7 days for prayer requests.
+- Messages are relayed through AWS to your inbox; that is the trade-off.
+
+Setup is in `docs/forms.md`.
+
+## Option E — Cloudflare Worker + Resend (no new host at all)
 
 You already use Cloudflare for `mercy-flow.com` DNS, and Resend for Kingdom
 Connect email. A Worker could receive the form, store it, and email through
@@ -91,14 +103,26 @@ and nothing new is paid for.
 
 ---
 
-## What I recommend
+## What I recommend — revised
 
-**Option A.** It keeps the fast, free, version-controlled site exactly where it
-is, uses the 20i plan you already have for the only part that needs a server, and
-costs a rounding error of the 250 MB.
+**Keep the site on GitHub Pages, and do not put the form on 20i at all. Use
+Web3Forms (Option D below) instead.**
 
-**If 20i will not take the subdomain on the free plan, go to Option D** rather
-than moving the whole site to Option B.
+The reason is the free plan itself. 20i's own documentation says *"Before you can
+create the subdomain hosting package, you must have a hosting package for the
+primary domain"*, and the free tier allows **one website**. It also says *"DNS for
+both the main domain and subdomain is controlled from the main domain name's
+Manage DNS section"* — but your DNS lives at Cloudflare and points at GitHub
+Pages, which is the whole point of the current setup. Making it work means
+fighting the plan, not using it, on a site whose job is to be simple and reliable.
+
+Web3Forms needs no hosting, no DNS, no subdomain and no PHP: paste one key into
+`contact.html` and the form emails you. Free to 250 submissions a month.
+
+Keep `api/contact.php` in the repository. It is tested and ready for the day you
+want the data stored in your own account — on the **VPS**, where you already have
+a server running and no bandwidth cliff, rather than on a free tier that caps at
+250 MB.
 
 ## What I need to finish it
 

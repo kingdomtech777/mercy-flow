@@ -1,5 +1,10 @@
 # DNS — site on GitHub Pages, form on 20i
 
+> **Read this only if you choose the self-hosted PHP route.** The recommended
+> setup needs none of it: Web3Forms receives the form with no DNS change at all
+> (`docs/forms.md`). This page is here because the question of a subdomain comes
+> up, and because it is the right pattern for the VPS later.
+
 Two different servers, one domain. This is normal and safe: in DNS every name is
 independent, so `forms.mercy-flow.com` can point at 20i while `mercy-flow.com`
 and `www` stay on GitHub Pages.
